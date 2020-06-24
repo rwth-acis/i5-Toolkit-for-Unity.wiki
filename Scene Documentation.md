@@ -22,6 +22,10 @@ There are a couple of different types that change the icon which is shown on the
 | TODO | ![Todo Icon](https://raw.githubusercontent.com/rwth-acis/i5-Toolkit-for-Unity/develop/Assets/i5%20Toolkit/Editor/Scene%20Documentation/Textures/Todo.png) | Mark a GameObject, component configuration or part of the scene as unfinished so that you or another developer can work on this aspect later. |
 | BUG | ![Bug Icon](https://raw.githubusercontent.com/rwth-acis/i5-Toolkit-for-Unity/develop/Assets/i5%20Toolkit/Editor/Scene%20Documentation/Textures/Bug.png) | Mark a part of the scene as a bug, e.g. missing collision geometry or intersecting 3D objects. |
 
+## Example Scene
+
+The example scene demonstrates the setup for each type of demonstration object.
+
 ## Remarks
 
 The icons on the GameObject are realized as Gizmos.
