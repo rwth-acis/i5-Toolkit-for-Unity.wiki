@@ -15,15 +15,89 @@ It is the only component which needs to be placed on a GameObject.
 However, you do not need to set up the GameObject yourself.
 Whenever you use the `ServiceManager`, it automatically generates an instance on a GameObject and sets it up.
 
+## Services
+
+### Creating a Service
+
+To create a service, create a class that does not inherit from `MonoBehaviour`.
+The new service class must implement the interface `IService`.
+
+If you need to call a function in every frame, implement the interface `IUpdateableService` instead.
+
+### Updateable Services
+
+A special type of service is the updateable service.
+You can define a updateable service by creating a new C# class that implements only the `IUpdateableService` interface.
+The interface provides the typical `IService` methods but also an `Update` method that is called every frame.
+Moreover, a property `Enabled`.
+The code inside of `Update` is only executed if `Enabled` is set to `true`.
+
+### Async Threaded Worker Service
+
+One pre-defined service is the `AsyncThreadedWorkerService`.
+Its purpose is to work on asynchronous, longer operations on a separate thread.
+After the operation, a result is returned.
+You can post operations to this service and the service will execute them on a separate thread.
+If the operation block contains a callback, the callback method will be invoked once the operation has finished.
+The result will be provided to the callback
+
+*Important:* You cannot access the Unity API, e.g. GameObjects or Meshes, in the separate thread.
+This means you cannot manipulate or read the scene in the operation.
+Create your operation in a way that all information are available at the beginning of the operation and that you only need the result at the end.
+
 ### Registration of Services
 
-You can register a service by calling `ServiceManager.RegisterService(service)`.
-After that, the service is available and can be addressed.
+Create an instance of the service using its constructor:
+```
+MyService myService = new MyService();
+// do your initial configuration of the service here
+```
+After that, you can register a service by calling the following:
+```
+ServiceManager.RegisterService(myService)
+```
 
-Registering the service automatically initialize it.
+After that, the service is available and can be addressed.
+Registering the service automatically initializes it.
+
+### Addressing Services
+
+Once you have created and registered a service, you can access it in the following way:
+
+```
+ServiceManager.GetService<MyService>();
+```
+
+Specify the service class in the `GetService()` method.
+
+If the service is not registered, an `InvalidOperationException` is thrown.
+You can check if a service was registered by checking the Boolean return value of `ServiceManager.ServiceExists<MyService>()`.
+
+### Removing Services
+
+To remove the service, call the following statement:
+
+```
+ServiceManager.RemoveService<MyService>();
+```
 
 ## Bootstrappers
 
-## Updateable Services
+You can create a bootstrapper script that automatically populates the service system.
+The bootstrapper class needs to inherit from `MonoBehaviour` and should implement the `IServiceManagerBootstrapper`.
+The ServiceManager can pick up the bootstrapper if it is placed on the same GameObject and is already present at the start.
+Add the service registration procedure to the `InitializeServiceManager()` which is implemented by the interface.
+
+You do not need to use the `IServiceManagerBootstrapper`.
+Any script can serve as a bootstrapper, simply by defining the service registrations, e.g. in the `Start()` method of a `MonoBehaviour`.
+Alternatively to a bootstrapper, you can dynamically register and unregister services at any time.
 
 ## Example Scene
+
+There is an example scene that shows how to set up different kinds of services using the toolkit's service architecture.
+The *Service Manager* GameObject contains a bootstrapper script which populates the service manager with services.
+
+The demo scene contains an updateable service which logs the application's run time in intervals.
+There is also a service which prints a statement to the console if you press F5.
+Pressing F5 also triggers a simulated async operation which waits for a couple of seconds before printing a statement to the console.
+The F5 functionality is triggered by a *Demo Service Client*.
