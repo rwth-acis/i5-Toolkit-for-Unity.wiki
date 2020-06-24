@@ -15,6 +15,15 @@ It is the only component which needs to be placed on a GameObject.
 However, you do not need to set up the GameObject yourself.
 Whenever you use the `ServiceManager`, it automatically generates an instance on a GameObject and sets it up.
 
+### Registration of Services
+
+You can register a service by calling `ServiceManager.RegisterService(service)`.
+After that, the service is available and can be addressed.
+
+Registering the service automatically initialize it.
+
 ## Bootstrappers
 
 ## Updateable Services
+
+## Example Scene
