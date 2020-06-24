@@ -45,7 +45,7 @@ The result will be provided to the callback
 This means you cannot manipulate or read the scene in the operation.
 Create your operation in a way that all information are available at the beginning of the operation and that you only need the result at the end.
 
-### Registration of Services
+## Registration of Services
 
 Create an instance of the service using its constructor:
 ```
@@ -60,7 +60,7 @@ ServiceManager.RegisterService(myService)
 After that, the service is available and can be addressed.
 Registering the service automatically initializes it.
 
-### Addressing Services
+## Addressing Services
 
 Once you have created and registered a service, you can access it in the following way:
 
@@ -73,7 +73,7 @@ Specify the service class in the `GetService()` method.
 If the service is not registered, an `InvalidOperationException` is thrown.
 You can check if a service was registered by checking the Boolean return value of `ServiceManager.ServiceExists<MyService>()`.
 
-### Removing Services
+## Removing Services
 
 To remove the service, call the following statement:
 
