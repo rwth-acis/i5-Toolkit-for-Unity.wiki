@@ -1,6 +1,6 @@
 Welcome to the i5-Toolkit-for-Unity wiki!
 
-![i5 Toolkit for Unity](https://raw.githubusercontent.com/rwth-acis/i5-Toolkit-for-Unity/master/Logos/Logo.svg)
+![i5 Toolkit for Unity](https://raw.githubusercontent.com/rwth-acis/i5-Toolkit-for-Unity/develop/Logos/Logo%20wide.svg)
 
 This toolkit contains a collection of features which can be reused in Unity projects.
 It is a foundation for new projects, kickstarting the development with already completed tools.
