@@ -18,3 +18,77 @@ It provides the several advantages over working directly with Unity's `Mesh` API
   They are automatically triangulated so that they work with Unity's mesh.
 
 ## Usage
+
+### Creating a Geometry Constructor
+
+To create geometry, create a GeometryConstructor object:
+
+```[C#]
+GeometryConstructor geometryConstructor = new GeometryConstructor();
+```
+
+### Add Vertices
+
+After that, you can add vertices to the geometry using one of the following methods.
+The position of the vertex has to be specified.
+Optionally, you can also enter the normal vector and UV coordinates.
+
+
+```[C#]
+Vector3 vertexPosition = new Vector3(0, 1, 2);
+Vector3 normalVector = new Vector3(1, 1, 1);
+Vector2 uvCoordinates = new Vector2(0.5f, 0.5f);
+// add a vertex to the geometry
+int vertexIndex = geometryConstructor.AddVertex(vertexPosition, uvCoordinates, normalVector);
+```
+
+As a result, the index of the vertex is returned.
+Use it to construct faces.
+
+### Add Faces
+
+Faces are defined by specifying the vertices that are connected to a face.
+In any of the methods that create faces, list the vertices in **clockwise** order.
+All the methods also provide an optional last paramter `flipNormals`.
+If this argument is set to true, the normal vector of the face will point into the opposite direction, meaning that the face will be visible from hte other side.
+
+In the following code examples `v1, v2, v3...` are integer indices of previously added vertices.
+
+#### Triangles
+
+![Triangle](figures/ProceduralGeometry/Triangle.svg)
+
+To add triangles, call the method:
+```[C#]
+geometryConstructor.AddTriangles(v1, v2, v3);
+```
+
+### Quads
+
+![Quad](figures/ProceduralGeometry/Quad.svg)
+
+To add quads, call the method:
+```[C#]
+geometryConstructor.AddQuad(v1, v2, v3, v4);
+```
+The quad is automatically converted to two triangles as shown in the figure.
+
+### Triangle Fan
+
+![Triangle Fan](figures/ProceduralGeometry/TriangleFan.svg)
+
+You can add a triangle fan.
+Specify the pole (the vertex which is part of all triangles) first and after that, list the vertices clockwise.
+
+```[C#]
+int[] faceIndices = new int[] {v1, v2, v3, v4, v5, v6};
+geometryConstructor.AddTriangleFan(v0, faceIndices);
+```
+
+### Generate Mesh
+
+After the geometry has been defined, the mesh can be generated:
+
+```[C#]
+Mesh result = geometryConstructor.ConstructMesh();
+```
