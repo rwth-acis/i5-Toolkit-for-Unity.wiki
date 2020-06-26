@@ -54,7 +54,7 @@ In any of the methods that create faces, list the vertices in **clockwise** orde
 All the methods also provide an optional last paramter `flipNormals`.
 If this argument is set to true, the normal vector of the face will point into the opposite direction, meaning that the face will be visible from hte other side.
 
-In the following code examples `v1, v2, v3...` are integer indices of previously added vertices.
+In the following code examples `v0, v1, v2...` are integer indices of previously added vertices.
 
 #### Triangles
 
@@ -62,7 +62,7 @@ In the following code examples `v1, v2, v3...` are integer indices of previously
 
 To add triangles, call the method:
 ```[C#]
-geometryConstructor.AddTriangles(v1, v2, v3);
+geometryConstructor.AddTriangles(v0, v1, v2);
 ```
 
 ### Quads
@@ -71,7 +71,7 @@ geometryConstructor.AddTriangles(v1, v2, v3);
 
 To add quads, call the method:
 ```[C#]
-geometryConstructor.AddQuad(v1, v2, v3, v4);
+geometryConstructor.AddQuad(v0, v1, v2, v3);
 ```
 The quad is automatically converted to two triangles as shown in the figure.
 
