@@ -1,5 +1,7 @@
 # Scene Documentation Tools
 
+![Scene Documentation](figures/Logos/SceneDocumentation.svg)
+
 The scene documentation tools provides the means to document and label your scenes.
 
 ## Usage

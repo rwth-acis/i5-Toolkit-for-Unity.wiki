@@ -1,5 +1,7 @@
 # Spawner
 
+![Spawner](figures/Logos/Spawner.svg)
+
 The spawner is a configurable object that allows you to create copies of a pre-defined prefab in the scene.
 
 ## Setup

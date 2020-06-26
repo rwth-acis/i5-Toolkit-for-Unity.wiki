@@ -1,5 +1,7 @@
 # Obj Importer
 
+![Obj Importer](figures/Logos/ObjImporter.svg)
+
 The obj importer can fetch 3D models in the .obj file format from the Web at runtime.
 This way, content can dynamically be loaded from a Web storage.
 It allows developers to maintain a list of 3D models online which can be tweaked and exchanged without updates to the deployed applications.

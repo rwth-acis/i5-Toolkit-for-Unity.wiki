@@ -1,5 +1,7 @@
 # Service Core System
 
+![Service Core](figures/Logos/ServiceCore.svg)
+
 ## General
 
 The service system provides a way to add singletons to the project without the need to have GameObjects or MonoBehaviours.

@@ -1,5 +1,7 @@
 # Procedural Geometry Kit
 
+![Procedural Geometry](figures/Logos/ProceduralGeometry.svg)
+
 The procedural geometry kit streamlines the way how meshes can be built.
 It provides the several advantages over working directly with Unity's `Mesh` API:
 
