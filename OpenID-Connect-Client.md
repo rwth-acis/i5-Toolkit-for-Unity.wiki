@@ -2,7 +2,21 @@
 
 ![OpenID Connect Client](figures/Logos/OpenIDConnectClient.svg)
 
+## OpenID Connect
 
+OpenID Connect is a single sign-on solution for user authentication.
+Users can log in at a central login page that is provided by the OpenID Connect provider, e.g. Google or Learning Layers.
+As a result of the successful login, the application receives an access token that can be used to request protected resources or data about the logged in user.
+
+For users, OpenID Connect has the advantage that they only need one account at the OpenID Connect provider.
+This account can be reused in all applications that support the provider's OpenID Connect sign-in.
+Moreover, users do not have to trust that clients protect their login credentials and developers do not have to administer such credentials.
+Critical information such as the user name and password are always entered at the central login page of the OpenID Connect provider.
+This also means that the client never sees the user's credentials.
+Instead, the client only receives an access token after the login.
+Such an access token is only valid for a limited amount of time.
+Moreover, the user has to agree to *scopes* which list the kind information that the application is allowed to access.
+The user can revoke these access rights at any time.
 
 ## Usage
 
@@ -66,7 +80,11 @@ In the setup instructions of your project, include a note that each developer ha
 
 #### Registration of a Learning Layers Client
 
+### Starting the Login Process
 
+### Accessing User Data
+
+### Using the Access Token
 
 ## Example Scene
 
