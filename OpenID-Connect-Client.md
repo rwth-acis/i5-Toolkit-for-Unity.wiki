@@ -27,7 +27,7 @@ This can e.g. be done using a [bootstrapper](Service-Core.md#Bootstrappers) by f
 
 1. In the bootstrapper script, create a field of the type `OpenIDConnectServiceConfiguration` that is accessible in the inspector.
    Add the bootstrapper and the service manager to the same GameObject in the scene.
-   In the inspector, the bootstrapper component will give you options to specify a redirect page and a client data object.
+   In the inspector, the bootstrapper component will give you options to specify a redirect page.
 2. In the `InitializeServiceManager()` method, create a new `OpenIDConnectService` object.
    You can pass the `OpenIDConnectServiceConfiguration` object in the inspector so that the service will use the given settings.
 3. Before you can access the OpenID Connect workflow, you have to assign the service's `OidcProvier`.
@@ -53,7 +53,7 @@ public class LearningLayersBootstrapper : MonoBehaviour, IServiceManagerBootstra
 ### Switching between OpenID Connect Providers
 
 The `OidcProvider` is an implementation that specifies how the authentication API of a provider should be used.
-Currently, the toolkit supports the following OpenID Connect providers:
+Currently, the toolkit has built-in support for the following OpenID Connect providers:
 
 - [Learning Layers](https://api.learning-layers.eu/o/oauth2/)
 
@@ -62,6 +62,7 @@ The class has to define how to access the different API endpoints of the provide
 
 In the example in the previous section, we assigned the `OidcProvider` during the initialization phase.
 However, it is also possible to set this property just before calling the login function, e.g. to give the user a choice between different providers.
+Each `OidcProvider` has to be initialized with their own client credentials.
 
 ### Client Registration
 
@@ -82,9 +83,49 @@ In the setup instructions of your project, include a note that each developer ha
 
 ### Starting the Login Process
 
+First, make sure that an OpenID Connect provider has been set.
+The `IOidcProvider` has to be configured with the client credentials.
+One way to initialize it is to attach a `MonoBehaviour` script to the button UI object in the scene that triggers the login.
+The script has a public field where you can reference the client credentials.
+Once the button is clicked, first create an instance of the `IOidcProvider` that should be used and assign the client credentials.
+After that, assign the instance to the `OidcProvider` property of the service.
+
+Before starting the login process, subscribe to the `LoginCompleted` event to get notified once the login procedure is completed.
+To start the login process, call the `OpenLoginPage()` method of the `OpenIDConnectService`.
+This will show the login page of the provider to the user in the system's default browser.
+Once the user is logged in, all the necessary redirects and requests to get the access token are made automatically.
+After the login process has finished successfully, the `LoginCompleted` event is raised.
+
+### Bringing the Application Back into Focus
+
+The OpenID Connect service only handles the redirect of information.
+Without additional logic or configurations, the user manually has to return to the application.
+The page which is displayed after the redirect should tell the user to return to the app.
+
+There are also some more advanced techniques to bring the application back into focus.
+For UWP apps or on Android, you can specify a custom URI schema in the player settings.
+
 ### Accessing User Data
 
 ### Using the Access Token
 
+### Logout
+
+To log out, call the `Logout` method of the OpenID Connect service.
+There is also an event `LogoutCompleted` which is raised after the logout.
+
 ## Example Scene
 
+There is an example scene which shows how to set up and use the Learning Layers OpenID Connect client.
+To use the scene, first register a client at the [Learning Layers provider](https://api.learning-layers.eu/o/oauth2/).
+After that, create the client credentials file by right-clicking in the Assets browser and choosing "Create > i5 Toolkit > OpenID Connect Client Data".
+Select the created file and enter the client id and client data in the inspector.
+Then, select the "Tester" GameObject in the scene and drag and drop the file onto the field on the OpenID Connect Tester.
+After these initialization, you can start the scene.
+If you press F5, the browser is opened with the Learning Layers login page.
+Once you log in and return to the app, the console will print the access token and same information about the logged in user.
+
+The important GameObjects in example scene are the *ServiceManager* and *Tester*.
+The service manager bootstrapper on the *ServiceManager* initializes the `OpenIDConnectService`.
+The *Tester* GameObject contains the configuration of the Learning Layers OpenID Connect client.
+It also triggers the login procedure and reacts to the successful login.
