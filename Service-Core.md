@@ -86,18 +86,17 @@ ServiceManager.RemoveService<MyService>();
 ## Bootstrappers {#Bootstrappers}
 
 You can create a bootstrapper script that automatically populates the service system.
-The bootstrapper class needs to inherit from `MonoBehaviour` and should implement the `IServiceManagerBootstrapper`.
-The ServiceManager can pick up the bootstrapper if it is placed on the same GameObject and is already present at the start.
-Add the service registration procedure to the `InitializeServiceManager()` which is implemented by the interface.
+The bootstrapper class needs to inherit from `BaseServiceBootstrapper`.
+It must implement the methods `RegisterServices` and `UnRegisterServices` which are called once the component is started and once it is destroyed.
+If you want to keep services after scene changes, either leave the `UnRegisterServices` method empty or make the bootstrapper object persistent using `PersistenceScene.MarkPersistent`.
 
-You do not need to use the `IServiceManagerBootstrapper`.
-Any script can serve as a bootstrapper, simply by defining the service registrations, e.g. in the `Start()` method of a `MonoBehaviour`.
-Alternatively to a bootstrapper, you can dynamically register and unregister services at any time.
+You do not need to use the `BaseServiceBootstrapper`.
+Alternatively to a bootstrapper which adds all services at the beginning, you can dynamically register and unregister services at any time and in any script.
 
 ## Example Scene
 
 There is an example scene that shows how to set up different kinds of services using the toolkit's service architecture.
-The *Service Manager* GameObject contains a bootstrapper script which populates the service manager with services.
+The *Service Bootstrapper* GameObject contains a bootstrapper script which populates the service manager with services.
 
 The demo scene contains an updateable service which logs the application's run time in intervals.
 There is also a service which prints a statement to the console if you press F5.
