@@ -79,8 +79,6 @@ If you select it, you can enter the client credentials in Unity's inspector.
 If you are using Git, you can now add the created file to *.gitignore* so that it will not be uploaded.
 In the setup instructions of your project, include a note that each developer has to create their own client credentials and add them to the file.
 
-#### Registration of a Learning Layers Client
-
 ### Starting the Login Process
 
 First, make sure that an OpenID Connect provider has been set.
@@ -105,10 +103,6 @@ The page which is displayed after the redirect should tell the user to return to
 There are also some more advanced techniques to bring the application back into focus.
 For UWP apps or on Android, you can specify a custom URI schema in the player settings.
 
-### Accessing User Data
-
-### Using the Access Token
-
 ### Logout
 
 To log out, call the `Logout` method of the OpenID Connect service.
@@ -125,7 +119,7 @@ After these initialization, you can start the scene.
 If you press F5, the browser is opened with the Learning Layers login page.
 Once you log in and return to the app, the console will print the access token and same information about the logged in user.
 
-The important GameObjects in example scene are the *ServiceManager* and *Tester*.
-The service manager bootstrapper on the *ServiceManager* initializes the `OpenIDConnectService`.
+The important GameObjects in example scene are the *Service Bootstrapper* and *Tester*.
+The service manager bootstrapper on the *Service Bootstrapper* initializes the `OpenIDConnectService`.
 The *Tester* GameObject contains the configuration of the Learning Layers OpenID Connect client.
 It also triggers the login procedure and reacts to the successful login.
