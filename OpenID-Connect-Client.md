@@ -64,12 +64,14 @@ In the example in the previous section, we assigned the `OidcProvider` during th
 However, it is also possible to set this property just before calling the login function, e.g. to give the user a choice between different providers.
 Each `OidcProvider` has to be initialized with their own client credentials.
 
-### Client Registration
+### Adding the Client Credentials {#ClientCredentials}
 
 An application can only use a provider's OpenID Connect API, if you have registered a client at the API.
 This is a manual step that has to be done once at the beginning of the development.
 During the registration process, the provider will generate a client ID and a client secret.
 To access the API's methods, the client has to include these credentials in the requests.
+
+You can find instructions on how to register clients in the section [Client Registration]{#ClientRegistration}
 
 **Protect your client data**. As the name suggests, your client secret (and other client data as well) should be kept confidential.
 Therefore, they should be excluded if the project's source code is uploaded to public places such as GitHub.
@@ -107,6 +109,40 @@ For UWP apps or on Android, you can specify a custom URI schema in the player se
 
 To log out, call the `Logout` method of the OpenID Connect service.
 There is also an event `LogoutCompleted` which is raised after the logout.
+
+## ClientRegistration {#ClientRegistration}
+
+### Creating a Learning Layers Client
+
+To register a learning layers client, follow these steps:
+1. Go to [https://api.learning-layers.eu/o/oauth2/](https://api.learning-layers.eu/o/oauth2/).
+2. Click the "Log in" button.
+3. Login with your user credentials or create a new account if you do not have one.
+4. In the left side bar, select "Self-service client registration".
+5. Click the button "Register a new client".
+6. Enter a client name.
+7. Add redirect URIs, e.g. http://127.0.0.1.
+   If your app uses a custom URI schema, it must be part of this redirect URI, e.g. mySchema://127.0.0.1.
+8. If you want to, you can customize the approval page that is shown to the user when the OpenID Connect scopes have to be authorized.
+   You can add a logo and links to Web pages of the terms of service, policy and home page.
+   Moreover, you can add furhter e-mail contacts apart from your own one to indicate who is responsible for this client.
+   All configurations from this step are optional and do not influence the functionality of the OpenID Connect workflow.
+9. Scroll up again and select the "Access" tab on the page.
+10. Add the scopes that you need to the list of scopes.
+    Only the scopes which are listed here can be requested by the client.
+11. Make sure that "Grant Types" is set to "authorization code".
+12. Go to the "Other" tab.
+    Change the default max age to 1440000 so that the access token is valid for a longer time.
+13. Leave all other settings at their default values.
+    Click the "Save" button at the top or bottom to finalize the client generation.
+14. You will now be presented with the client credentials.
+    Copy the values in the fields "Client ID", "Client Secret", "Client Configuration URL" and "Registration Access Token" and save them somewhere on your hard drive.
+    It is important that you keep these values secret and you need them to authorize the client.
+    The values are also required if you later want to edit the client's settings.
+    
+To change settings at a later point, enter the asked values on the right under "Self-service client registration".
+
+To use the client credentials in the application, proceed with the section [Adding the Client Credentials](#ClientCredentials).
 
 ## Example Scene
 
