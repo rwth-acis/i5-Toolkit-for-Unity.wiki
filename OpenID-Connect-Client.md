@@ -18,6 +18,14 @@ Such an access token is only valid for a limited amount of time.
 Moreover, the user has to agree to *scopes* which list the kind information that the application is allowed to access.
 The user can revoke these access rights at any time.
 
+## Supported Platforms
+
+The OpenID Connect client currently works on the following platforms:
+
+- Unity editor (for testing)
+- Standalone builds
+- UWP (IL2CPP only; scripting runtime version must be set to ".NET 4.x Equivalent")
+
 ## Usage
 
 ### Service Initialization
@@ -81,6 +89,42 @@ If you select it, you can enter the client credentials in Unity's inspector.
 If you are using Git, you can now add the created file to *.gitignore* so that it will not be uploaded.
 In the setup instructions of your project, include a note that each developer has to create their own client credentials and add them to the file.
 
+### Defining the Redirect URI
+
+Before the login page is shown, a redirect URI should be specified by setting the `RedirectURI` property of the service.
+The importance of this redirect URI varies based on the target platform.
+
+#### Editor & Standalone
+
+> Setting the redirect URI for editor and standalone builds is optional.
+> You can do it to improve the user experience.
+
+In the editor and standalone builds, the toolkits starts an internal server to which the login automatically redirects.
+This way, the server always fetches the necessary data which are provided in the redirect.
+After that, the user is redirected to the specified URI which can e.g. point to your Web page that tells the user to return to the application.
+So, for editor and standalone builds, setting the `RedirectURI` property is optional and can be used to improve the user's experience.
+
+#### UWP
+
+> UWP builds require a redirect URI which needs to be set to a custom URI schema.
+> The custom URI schema must be registered in the provider's client configuration and in Unity's player settings.
+
+In UWP builds, the redirect URI is essential.
+Set it to a custom URI scheme, e.g. `i5:/`.
+After that, go to the player settings (Edit > Project Settings and select the player tab).
+Make sure that you are in the UWP settings (the tab with the Windows logo) and nagivate to the "Publishing Settings".
+There is an entry "protocol" where you can enter the custom URI scheme.
+So, in this example, you would enter "i5" - so omit the ":/" part here.
+When this is done, the built app will open whenever an URI that starts with i5:/ is called.
+
+Make sure that in the player settings under "Other Settings", the scripting runtime version is set to .NET 4.x Equivalent and the scripting backend is IL2CPP.
+To retrieve the data that is contained in the login redirect, the i5 Toolkit has an OIDC patcher which will post-process the built IL2CPP.
+When building the app, there should be an entry in the log console about the OIDC patcher running successully.
+The patcher will add a hook to the generated C++ files which links the received redirect data back into the Unity C# world.
+
+The redirect from the login page to the custom URI schema only works if you add the custom URI schema to the list of allowed redirect URIs in the client's configuration on the provider's Web page.
+So, in our example, you need to add "i5:/" as an allowed redirect URI, e.g. at the Learning Layers client configuration page.
+
 ### Starting the Login Process
 
 First, make sure that an OpenID Connect provider has been set.
@@ -96,21 +140,27 @@ This will show the login page of the provider to the user in the system's defaul
 Once the user is logged in, all the necessary redirects and requests to get the access token are made automatically.
 After the login process has finished successfully, the `LoginCompleted` event is raised.
 
+
 ### Bringing the Application Back into Focus
 
-The OpenID Connect service only handles the redirect of information.
-Without additional logic or configurations, the user manually has to return to the application.
-The page which is displayed after the redirect should tell the user to return to the app.
+#### UWP
 
-There are also some more advanced techniques to bring the application back into focus.
-For UWP apps or on Android, you can specify a custom URI schema in the player settings.
+On UWP, the application is automatically brought back into focus if you have specified the custom URI schema as the service's `RedirectURI` and if you have added it as a protocol in the player settings.
+Using a custom URI schema as a redirect URI is mandatory for this platform since the redirect contains the necessary data to finish the login.
+
+#### Editor & Standalone
+
+For these platforms, the OpenID Connect service only handles the redirect of information.
+Without additional logic or configurations, the user manually has to return to the application.
+You can set the `RedirectURI` to a Web page which should tell the user to return to the app.
+You can also search for more platform-specific approaches that get the application back into view.
 
 ### Logout
 
 To log out, call the `Logout` method of the OpenID Connect service.
 There is also an event `LogoutCompleted` which is raised after the logout.
 
-## ClientRegistration {#ClientRegistration}
+## Client Registration {#ClientRegistration}
 
 ### Creating a Learning Layers Client
 
@@ -122,7 +172,7 @@ To register a learning layers client, follow these steps:
 5. Click the button "Register a new client".
 6. Enter a client name.
 7. Add redirect URIs, e.g. http://127.0.0.1.
-   If your app uses a custom URI schema, it must be part of this redirect URI, e.g. mySchema://127.0.0.1.
+   If your app uses a custom URI schema, you must add the redirect URI to the list, e.g. mySchema:/.
 8. If you want to, you can customize the approval page that is shown to the user when the OpenID Connect scopes have to be authorized.
    You can add a logo and links to Web pages of the terms of service, policy and home page.
    Moreover, you can add furhter e-mail contacts apart from your own one to indicate who is responsible for this client.
