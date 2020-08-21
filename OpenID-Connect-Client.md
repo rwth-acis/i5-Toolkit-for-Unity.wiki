@@ -30,8 +30,8 @@ The OpenID Connect client currently works on the following platforms:
 
 ### Service Initialization
 
-Register a `OpenIDConnectService` at the [service manager](Service-Core.md).
-This can e.g. be done using a [bootstrapper](Service-Core.md#Bootstrappers) by following these steps:
+Register a `OpenIDConnectService` at the [service manager](https://github.com/rwth-acis/i5-Toolkit-for-Unity/wiki/Service-Core).
+This can e.g. be done using a [bootstrapper](https://github.com/rwth-acis/i5-Toolkit-for-Unity/wiki/Service-Core#Bootstrappers) by following these steps:
 
 1. In the bootstrapper script, create a field of the type `OpenIDConnectServiceConfiguration` that is accessible in the inspector.
    Add the bootstrapper and the service manager to the same GameObject in the scene.
@@ -79,7 +79,7 @@ This is a manual step that has to be done once at the beginning of the developme
 During the registration process, the provider will generate a client ID and a client secret.
 To access the API's methods, the client has to include these credentials in the requests.
 
-You can find instructions on how to register clients in the section [Client Registration]{#client-registration}
+You can find instructions on how to register clients in the section [Client Registration](#client-registration)
 
 **Protect your client data**. As the name suggests, your client secret (and other client data as well) should be kept confidential.
 Therefore, they should be excluded if the project's source code is uploaded to public places such as GitHub.
