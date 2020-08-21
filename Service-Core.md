@@ -83,7 +83,7 @@ To remove the service, call the following statement:
 ServiceManager.RemoveService<MyService>();
 ```
 
-## Bootstrappers {#Bootstrappers}
+## Bootstrappers
 
 You can create a bootstrapper script that automatically populates the service system.
 The bootstrapper class needs to inherit from `BaseServiceBootstrapper`.
