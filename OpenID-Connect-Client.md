@@ -72,14 +72,14 @@ In the example in the previous section, we assigned the `OidcProvider` during th
 However, it is also possible to set this property just before calling the login function, e.g. to give the user a choice between different providers.
 Each `OidcProvider` has to be initialized with their own client credentials.
 
-### Adding the Client Credentials {#ClientCredentials}
+### Adding the Client Credentials
 
 An application can only use a provider's OpenID Connect API, if you have registered a client at the API.
 This is a manual step that has to be done once at the beginning of the development.
 During the registration process, the provider will generate a client ID and a client secret.
 To access the API's methods, the client has to include these credentials in the requests.
 
-You can find instructions on how to register clients in the section [Client Registration]{#ClientRegistration}
+You can find instructions on how to register clients in the section [Client Registration]{#client-registration}
 
 **Protect your client data**. As the name suggests, your client secret (and other client data as well) should be kept confidential.
 Therefore, they should be excluded if the project's source code is uploaded to public places such as GitHub.
@@ -160,7 +160,7 @@ You can also search for more platform-specific approaches that get the applicati
 To log out, call the `Logout` method of the OpenID Connect service.
 There is also an event `LogoutCompleted` which is raised after the logout.
 
-## Client Registration {#ClientRegistration}
+## Client Registration
 
 ### Creating a Learning Layers Client
 
@@ -192,7 +192,7 @@ To register a learning layers client, follow these steps:
     
 To change settings at a later point, enter the asked values on the right under "Self-service client registration".
 
-To use the client credentials in the application, proceed with the section [Adding the Client Credentials](#ClientCredentials).
+To use the client credentials in the application, proceed with the section [Adding the Client Credentials](#adding-the-client-credentials).
 
 ## Example Scene
 
