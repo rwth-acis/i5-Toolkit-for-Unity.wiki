@@ -5,4 +5,4 @@ Welcome to the wiki of the i5-Toolkit-for-Unity!
 This toolkit contains a collection of features which can be reused in Unity projects.
 It is a foundation for new projects, kickstarting the development with already completed tools.
 
-You can find the full documentation [here](rwth-acis.github.io/i5-Toolkit-for-Unity).
+You can find the full documentation [here](https://rwth-acis.github.io/i5-Toolkit-for-Unity/).
